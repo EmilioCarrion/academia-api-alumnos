@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+// Práctica: ¿z.object() o z.strictObject()? (mass assignment, API3)
 export const createCourseSchema = z.object({
   title: z.string().min(3).max(120),
   description: z.string().max(2000).optional(),
@@ -18,6 +19,8 @@ export const listCoursesQuerySchema = z.object({
   pageSize: z.coerce.number().int().positive().max(50).default(10),
   categoryId: z.coerce.number().int().positive().optional(),
 });
+
+export const searchQuerySchema = z.object({ q: z.string().trim().min(2).max(50) });
 
 export const idParamSchema = z.object({ id: z.coerce.number().int().positive() });
 

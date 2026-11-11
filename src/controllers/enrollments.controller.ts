@@ -12,10 +12,9 @@ export const enrollmentsController = {
   },
 
   // GET /api/v1/users/:id/enrollments
-  // ⚠ Pendiente para la sesión 5: cualquier usuario autenticado ve las
-  // inscripciones de cualquier otro cambiando el :id (BOLA).
   listForUser: async (req: Request, res: Response) => {
     const { id: userId } = idParamSchema.parse(req.params);
+    // Práctica: solo el propio usuario o un ADMIN (BOLA, API1)
     const enrollments = await prisma.enrollment.findMany({
       where: { userId },
       include: { course: { select: { id: true, title: true } } },

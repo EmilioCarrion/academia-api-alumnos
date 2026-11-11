@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import { currentUserId } from '../middlewares/require-auth.js';
-import { idParamSchema, listCoursesQuerySchema } from '../schemas/course.schema.js';
+import { idParamSchema, listCoursesQuerySchema, searchQuerySchema } from '../schemas/course.schema.js';
 import { coursesService, type Actor } from '../services/courses.service.js';
 
 const actorOf = (req: Request): Actor => ({ id: currentUserId(req), role: req.user!.role });
@@ -10,6 +10,11 @@ export const coursesController = {
   list: async (req: Request, res: Response) => {
     const query = listCoursesQuerySchema.parse(req.query);
     res.status(200).json(await coursesService.listCourses(query));
+  },
+
+  search: async (req: Request, res: Response) => {
+    const { q } = searchQuerySchema.parse(req.query);
+    res.status(200).json(await coursesService.searchCourses(q));
   },
 
   get: async (req: Request, res: Response) => {
