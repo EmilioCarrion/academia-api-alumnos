@@ -21,6 +21,8 @@ export const coursesService = {
   listCourses: ({ page, pageSize, categoryId }: ListCoursesQuery) =>
     coursesRepository.findMany({ skip: (page - 1) * pageSize, take: pageSize, categoryId }),
 
+  searchCourses: (q: string) => coursesRepository.search(q),
+
   getCourse: async (id: number) => {
     const course = await coursesRepository.findById(id);
     if (!course) throw new NotFoundError('Course');

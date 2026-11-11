@@ -10,6 +10,7 @@ export const coursesRouter = Router();
 
 // Lectura pública
 coursesRouter.get('/', coursesController.list);
+coursesRouter.get('/search', coursesController.search); // antes de '/:id'
 coursesRouter.get('/:id', coursesController.get);
 
 // Escritura: autenticación → rol → validación → controlador (el ownership, en el servicio)

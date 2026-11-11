@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
-export const createCourseSchema = z.object({
+// z.object() ya DESCARTA en silencio los campos no declarados.
+// z.strictObject() los RECHAZA con 400: el cliente se entera de que
+// { instructorId: 999 } no se va a aplicar (mass assignment visible).
+export const createCourseSchema = z.strictObject({
   title: z.string().min(3).max(120),
   description: z.string().max(2000).optional(),
   price: z.number().positive(),
@@ -18,6 +21,8 @@ export const listCoursesQuerySchema = z.object({
   pageSize: z.coerce.number().int().positive().max(50).default(10),
   categoryId: z.coerce.number().int().positive().optional(),
 });
+
+export const searchQuerySchema = z.object({ q: z.string().trim().min(2).max(50) });
 
 export const idParamSchema = z.object({ id: z.coerce.number().int().positive() });
 

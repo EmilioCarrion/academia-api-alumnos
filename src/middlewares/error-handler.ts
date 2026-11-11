@@ -19,6 +19,11 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     return res.status(400).json({ error: 'Malformed JSON' });
   }
 
+  // Body mayor que el limit de express.json() (API4)
+  if ((err as { type?: string }).type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Payload too large' });
+  }
+
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     switch (err.code) {
       case 'P2002': return res.status(409).json({ error: 'Resource already exists' });
