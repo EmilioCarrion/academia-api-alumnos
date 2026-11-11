@@ -10,5 +10,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src", "checks", "prisma7.config.ts"]
+  "include": ["src", "checks", "test", "prisma7.config.ts", "vitest.config.ts"]
 }
