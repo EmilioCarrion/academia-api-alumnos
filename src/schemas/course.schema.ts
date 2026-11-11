@@ -8,12 +8,10 @@ export const createCourseSchema = z.object({
   published: z.boolean().optional(),
   maxSeats: z.number().int().positive().optional(),
   categoryId: z.number().int().positive().optional(),
-  // ⚠ Provisional: hasta la sesión 4 no sabemos quién hace la petición.
-  // En la sesión 4 sale del body y se toma de req.user (y en la 5 vemos por qué).
-  instructorId: z.number().int().positive(),
+  // instructorId ya NO viene del body: es el usuario autenticado (req.user)
 });
 
-export const updateCourseSchema = createCourseSchema.omit({ instructorId: true }).partial();
+export const updateCourseSchema = createCourseSchema.partial();
 
 export const listCoursesQuerySchema = z.object({
   page: z.coerce.number().int().positive().default(1),
@@ -23,6 +21,6 @@ export const listCoursesQuerySchema = z.object({
 
 export const idParamSchema = z.object({ id: z.coerce.number().int().positive() });
 
-export type CreateCourseInput = z.infer<typeof createCourseSchema>;
+export type CreateCourseInput = z.infer<typeof createCourseSchema> & { instructorId: number };
 export type UpdateCourseInput = z.infer<typeof updateCourseSchema>;
 export type ListCoursesQuery = z.infer<typeof listCoursesQuerySchema>;
