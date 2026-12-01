@@ -14,7 +14,7 @@ coursesRouter.get('/:id', coursesController.get);
 
 // Escritura: autenticación → rol → validación → controlador (el ownership, en el servicio)
 coursesRouter.post('/', requireAuth, requireRole('INSTRUCTOR', 'ADMIN'), validateBody(createCourseSchema), coursesController.create);
-coursesRouter.patch('/:id', requireAuth, requireRole('INSTRUCTOR', 'ADMIN'), validateBody(updateCourseSchema), coursesController.update);
+coursesRouter.patch('/:id', requireAuth, requireRole('INSTRUCTOR', 'ADMIN'), coursesController.update);
 coursesRouter.delete('/:id', requireAuth, requireRole('INSTRUCTOR', 'ADMIN'), coursesController.remove);
 
 coursesRouter.post('/:id/enrollments', requireAuth, requireRole('STUDENT'), enrollmentsController.create);

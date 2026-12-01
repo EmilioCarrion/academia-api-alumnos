@@ -8,7 +8,10 @@ export const coursesRepository = {
       skip: params.skip,
       take: params.take,
       orderBy: { id: 'asc' }, // sin orden explícito, la paginación no es determinista
-      include: { category: true },
+      include: {
+        category: true,
+        instructor: true,
+      },
     }),
 
   findById: (id: number) => prisma.course.findUnique({ where: { id } }),
